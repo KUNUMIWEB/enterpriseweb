@@ -1,0 +1,181 @@
+/* RESETEO GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+/* MOVIMIENTO SUAVE AL HACER CLICK EN UNA SECCION */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ALINIACION DE MI ENCABEZADO DE LA TIENDA*/
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    background-color:#1c1c1c;
+}
+/* CONTENEDOR PRINCIPAL DE LA TIENDA */
+body main{
+    margin: 0 auto;
+    max-width: 1200px;
+    font-family: 'Lato';
+    color: #333;
+}
+/* IMAGENES RESPONSIVAS */
+img {
+    max-width: 100%;
+}
+/* ALINEAR EN 4 COLUMNAS EN ESCRITORIO */
+.container-items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+/* TARJETA DE PRODUCTOS Y SOBRA HOVER */
+.items {
+    border-radius: 1rem;
+}
+.items:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .20);
+}
+/* ESTILO DEL CONTENIDO DE PRODUCTOS */
+.info-product {
+    padding: 15px 30px;
+    line-height: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+/* ESTILO DE LAS IMAGENES DE LOS PRODUCTOS */
+.items img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    transition: all 0.5s ease;
+}
+.items.figure {
+    overflow: hidden;
+}
+/* ZOOM CON EL ESTILO HOVER */
+.items:hover img{
+    transform: scale(1.2);
+}
+/* CONTENIDO DEL PRECIO DEL PRODUCTO */
+.price {
+    font-size: 1rem;
+    font-weight: 900;
+}
+/* ESTILO DEL BOTÓN "AÑADIR AL CARRITO" */
+.info-product button {
+    border: none;
+    background: none;
+    background-color: #1c1c1c;
+    color: #ececec;
+    padding: 15px 10px;
+    cursor: pointer;
+}
+/* TITULOS DE LASSECCIONES */
+main h1 {
+    padding: 2.2rem;
+    font-size: 2.5rem;
+}
+/* FOOTER DE LA TIENDA */
+footer {
+    background-color: #1c1c1c;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+footer p{
+    color: #ececec;
+}
+/* BOTÓN DE REGRESO A LA PAGINA PRINCIPAL Y EFECTO HOVER */
+footer button {
+    border: none;
+    border-radius: 0.5rem;
+    background: none;
+    background-color: #ececec;
+    color: #1c1c1c;
+    padding: 15px 10px;
+    cursor: pointer;
+}
+.regresar:hover {
+    transform: scale(1.2);
+}
+/* MENÚ */
+.logo {
+    max-width: 5rem;
+}
+
+.nav-list {
+    list-style-type: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color:#ececec;
+}
+
+/* OCULTA EL BOTÓN DE MENÚ HAMBURGUESA EN EL ESCRITORIO */
+.abrir-menu {
+    display: none;
+}
+.cerrar-menu {
+    display: none;
+}
+/* MEDIA QUERY */
+@media screen and (max-width: 768px) {
+    /* MUESTRA EL BOTÓN CUANDO SE LLEGA A ROMPER */
+    .abrir-menu, .cerrar-menu {
+        display: block;
+        border: 0;
+        font-size: 2rem;
+        background-color: transparent;
+        cursor: pointer;
+    }
+    .abrir-menu {
+        color:#ececec;
+    }
+    .cerrar-menu {
+        color: #ececec;
+    }
+    /* OCULTA TODO EL LISTADO DE NAV PARA QUE SOLO SE MUESTRE BOTÓN */
+    .nav {
+        opacity: 0;
+        visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: 1rem;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #1c1c1c;
+        padding: 2rem;
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .5);
+    }
+    .nav.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+    .nav-list {
+        flex-direction: column;
+    }
+    .nav-list li a {
+        color: #ececec;
+    }
+    /* ESTILOS DE GRID CON DOS COLUMNAS PARA MOVIL */
+    .container-items {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

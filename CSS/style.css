@@ -1,0 +1,218 @@
+/* RESETEO GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+/* MOVIMIENTO SUAVE AL HACER CLICK EN UNA SECCION */
+html {
+    scroll-behavior: smooth;
+}
+/* ALINIACION DE MI ENCABEZADO */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    background-color: #ececec;
+}
+/* CONTENEDOR DE SECCIONES 3, 4, 5 */
+.contenedor {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 1.25rem;
+    gap: 1.25rem;
+    font-size: 1rem;
+    margin: 1.5rem auto;
+}
+/* ESTILOS PARA LA SECCION DE CONTACTO CONTACTO */
+.info-contacto {
+    text-align: left;
+}
+.info-contacto a {
+    color: #1c1c1c;
+    text-decoration: none;
+}
+
+.info-contacto a:hover {
+    text-decoration: underline;
+}
+
+/* SECCIONES y CARDS*/
+.parte1, .parte2 {
+    margin: 3rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 6rem;
+    background-color: #ececec;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(177, 176, 176, 0.8);
+    text-align: center;
+}
+.parte3, .parte4, .parte5 {
+    flex: 1;
+    background-color: #ececec;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(177, 176, 176, 0.8);
+    line-height: 2;
+}
+/* AJUSTE DE IMAGEN */
+.parte4 img {
+    width: 25rem;
+    height: 15rem;
+    display: block;
+    margin: 0 auto;
+    border-radius: 1.4rem;
+}
+/* BOTÓN PARA IR ALA TIENDA Y EFECTO HOVER */
+.boton-tienda {
+    background-color: aquamarine;
+    width: 100%;
+    height: 2rem;
+    border: 3rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+}
+.boton-tienda a {
+    text-decoration: none;
+    color: #1c1c1c;
+}
+.boton-tienda:hover {
+    transition: 0.3s;
+    transform: scale(1.1);
+}
+/* FOOTER*/
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ececec;
+    padding: 2rem;
+    margin-top: 5rem;
+}
+
+/* LOGO */
+.logo {
+    max-width: 5rem;
+}
+/* LISTA DEL MENÚ*/
+.nav-list {
+    list-style-type: none;
+    display: flex;
+    gap: 1rem;
+}
+/* ENLACES DEL MENÚ*/
+.nav-list li a {
+    text-decoration: none;
+    color: #1c1c1c;
+}
+
+/* OCULTAR LOS BOTONES DEL MENÚ HAMBURGUESA EN EL ESCRITORIO */
+.abrir-menu {
+    display: none;
+}
+.cerrar-menu {
+    display: none;
+}
+
+/* ICONOS DE REDES SOCIALES, EFECTO Y COLOR HOVER */ 
+i {
+    font-size: 20px;
+    margin: 0;
+    color: black;
+    transition: 0.3s;
+    background: #eee;
+    padding: 10px;
+   	border-radius: 50%;
+}
+
+i:hover {
+    transform: scale(1.2);
+}
+.fa-facebook:hover { color: #1877f2; }
+.fa-instagram:hover { color: #e4405f; }
+.fa-youtube:hover { color: #ff0000; }
+.fa-envelope:hover { color:hsl(60, 56%, 91%);}
+
+/* MEDIA QUERY */
+@media screen and (max-width: 768px) {
+
+    /* MUESTRA EL BOTÓN CUANDO SE LLEGA A ROMPER */
+    .abrir-menu, .cerrar-menu {
+        display: block;
+        border: 0;
+        font-size: 2rem;
+        background-color: transparent;
+        cursor: pointer;
+    }
+    .abrir-menu {
+        color: #1c1c1c;
+    }
+    .cerrar-menu {
+        color: #ececec;
+    }
+    /* OCULTA TODO EL LISTADO DE NAV PARA QUE SOLO SE MUESTRE BOTÓN */
+    .nav {
+        opacity: 0;
+        visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: 1rem;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #1c1c1c;
+        padding: 2rem;
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .5);
+    }
+    /* MENÚ VISIBLE Y ORGANIZADO */
+    .nav.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+    .nav-list {
+        flex-direction: column;
+    }
+    .nav-list li a {
+        color: #ececec;
+    }
+    /* CONFIGURACION RESPONSIVE DE SECCIONES 1 Y 2*/
+    .parte1, .parte2 {
+        display: block;
+        flex-direction: column;
+        line-height: 2;
+    }
+    .parte1 p, .parte2 p {
+        margin: 1rem;
+    }
+    .parte1 h1, .parte2 h1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 1rem;
+        gap: 1rem;
+    }
+    /* CONTENEDOR EN COLUMNA PARA EL MOVÍL */
+    .contenedor {
+        flex-direction: column;
+    }
+    /* CONFIGURACION RESPONSIVE DE LAS SECCIONES 3, 4 y 5 */
+    .parte3, .parte4, .parte5 {
+        display: block;
+        width: 100%;
+    }
+    .parte4 img {
+        width: 100%;
+        height: auto;
+    }
+    .boton-tienda {
+        width: 100%;
+    }
+}
